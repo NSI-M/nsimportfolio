@@ -16,6 +16,9 @@ const { data: page } = await useAsyncData(route.path, () => {
       <div class="carousel" style="margin: 0 auto;">
         <img :src="page.image.src" :alt="page.image.alt" style="max-width: 100%;"/>
       </div>
+      <div class="carousel" style="margin: 0 auto;">
+        <img :src="page.image2.src" :alt="page.image2.alt" style="max-width: 100%;"/>
+      </div>
     <div class="flexboxa">
       <ContentRenderer :value="page" />
     </div>
