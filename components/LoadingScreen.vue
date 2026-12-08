@@ -1,6 +1,6 @@
 <template>
   <div v-if="isLoading" class="global-loading">
-      <img src="/img/blogo.gif">
+      <img src="/img/comp.gif">
     </div>
 </template>
 
