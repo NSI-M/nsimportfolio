@@ -1427,13 +1427,13 @@
 
 .pflexbox h2 {
     width: 100%;
-    margin-left: 5%;
-    margin-right: 5%;
+    padding-left: 5%;
+    padding-right: 5%;
 }
 .pflexbox p {
     width: 100%;
     padding-left: 5%;
-    margin-right: 5%;
+    padding-right: 5%;
 }
 
 .flexbox {
@@ -2847,3 +2847,188 @@ form {
       }
     }
 
+    .atcontainer {
+        display: flex;
+        position: relative;
+        height: auto;
+        width: 100%;
+        flex-wrap: wrap;
+        padding-left: 2vw;
+        padding-right: 2vw;
+        padding-bottom: 1vw;
+        box-sizing: border-box;
+    }
+
+    .atcontainer h2 {
+        width: 100%;
+        text-align: center;
+    }
+
+    .atcontainer span {
+        width: 100%;
+        text-align: right;
+    }
+
+    .atcontainer img {
+        object-fit: contain;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .accontainer {
+        display: flex;
+        position: relative;
+        height: auto;
+        width: 100%;
+        flex-wrap: wrap;
+        padding-left: 2vw;
+        padding-right: 2vw;
+        padding-bottom: 1vw;
+        box-sizing: border-box;
+    }
+    .aicontainer .abcontainer {
+        display: flex;
+        position: relative;
+        flex-wrap: wrap;
+    }
+    @media (max-width: 767px) {
+        .aicontainer {
+            width: 100%;
+        }
+        .aicontainer img {
+            max-width: 100%;
+            margin: 0 auto;
+            object-fit: contain;
+        }
+        .aicontainer a {
+            display: flex;
+            width: 100%;
+            text-align: right;
+            font-size: xx-small;
+        }
+        .abcontainer {
+            width: 100%;
+        }
+        .abcontainer h3 {
+            width: 100%;
+            text-align: center;
+            font: 1em sans-serif;
+        }
+        .abcontainer p {
+            width: 100%;
+            text-align: left;
+            font: 1em sans-serif;
+        }
+        .flexboxa p {
+            font: 1em sans-serif;
+        }
+        .flexboxa h2 {
+            font: 2em sans-serif;
+            
+        }
+        }
+        
+
+    @media (min-width: 768px) {
+        .aicontainer {
+            width: 50%;
+        }
+        .aicontainer img {
+            max-width: 100%;
+            margin: 0 auto;
+            object-fit: contain;
+        }
+        .aicontainer a {
+            display: flex;
+            width: 100%;
+            text-align: right;
+            font-size: xx-small;
+        }
+
+        .abcontainer {
+            width: 50%;
+        }
+        .abcontainer h3 {
+            width: 100%;
+            text-align: center;
+            font: 1em sans-serif;
+        }
+        .abcontainer p {
+            width: 100%;
+            text-align: left;
+            font: 1em sans-serif;
+        }
+
+    .flexboxa p {
+        font: 1em sans-serif;
+    }
+    }
+
+    .articleitem {
+        display: flex;
+        position: relative;
+        flex-wrap: wrap;
+
+    }
+
+    .articleimg {
+        display: flex;
+        position: relative;
+        width: 100%;
+        flex-wrap: wrap;
+        aspect-ratio: 1/1;
+        overflow: hidden;
+    }
+
+    .articleimg img {
+        width: 100%;
+        object-fit: cover;
+        margin: 0 auto;
+    }
+
+    .articleinfo {
+        display: flex;
+        position: relative;
+        width: 100%;
+    }
+    @media (max-width: 767px){
+        .articleitem{
+            width: 100%;
+
+        }
+    }
+
+    @media (min-width: 768px){
+        .articleitem{
+            width: calc(100%/3);
+            padding: 1vw;
+        }
+    }
+
+    .articleinfo {
+        display: flex;
+        position: relative;
+        width: 100%;
+        text-align: center;
+        flex-wrap: wrap;
+    }
+
+    .articletitle {
+        display: flex;
+        position: relative;
+        width: 100%;
+    }
+
+.articleinfodata {
+    width: 100%;
+    display: flex;
+    flex: 1;
+}
+
+.articlebudge {
+    margin: 0 auto;
+    background-color: rgba(23, 39, 48, 0.4);
+    padding: .45em 1em;
+    border-radius: 5px;
+    font-size: 12px;
+}
