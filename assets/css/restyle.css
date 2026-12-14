@@ -1450,14 +1450,14 @@
 
 .flexbox h2 {
     width: 100%;
-    margin-left: 5%;
-    margin-right: 5%;
+    padding-left: 5%;
+    padding-right: 5%;
 }
 
 .flexbox h3 {
     width: 100%;
-    margin-left: 5%;
-    margin-right: 5%;
+    padding-left: 5%;
+    padding-right: 5%;
 }
 
 .flexbox dl {
@@ -1494,7 +1494,7 @@
         font: 1em sans-serif;
         width: 100%;
         padding-left: 5%;
-        margin-right: 5%;
+        padding-right: 5%;
 
     }
 
@@ -2853,9 +2853,9 @@ form {
         height: auto;
         width: 100%;
         flex-wrap: wrap;
-        padding-left: 2vw;
-        padding-right: 2vw;
-        padding-bottom: 1vw;
+        padding-left: 2%;
+        padding-right: 2%;
+        padding-bottom: 1%;
         box-sizing: border-box;
     }
 
@@ -2873,6 +2873,8 @@ form {
         object-fit: contain;
         max-width: 100%;
         margin: 0 auto;
+        width: 100%;
+        padding: 0%;
     }
 
     .accontainer {
@@ -2881,15 +2883,19 @@ form {
         height: auto;
         width: 100%;
         flex-wrap: wrap;
-        padding-left: 2vw;
-        padding-right: 2vw;
-        padding-bottom: 1vw;
+        padding-left: 2%;
+        padding-right: 2%;
+        padding-bottom: 1%;
         box-sizing: border-box;
     }
     .aicontainer .abcontainer {
         display: flex;
         position: relative;
         flex-wrap: wrap;
+    }
+
+    .abcontainerp a{
+        text-decoration: underline;
     }
     @media (max-width: 767px) {
         .aicontainer {
@@ -2908,22 +2914,32 @@ form {
         }
         .abcontainer {
             width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            position: relative;
         }
         .abcontainer h3 {
             width: 100%;
             text-align: center;
-            font: 1em sans-serif;
+            font: 1em 'adobe-caslon-pro';
         }
         .abcontainer p {
             width: 100%;
             text-align: left;
-            font: 1em sans-serif;
+            font: 1em 'adobe-caslon-pro';
+            white-space: pre-line;
+        }
+        .abcontainerp {
+            width: 100%;
+            text-align: left;
+            font: 1em 'adobe-caslon-pro';
+            white-space: pre-line;
         }
         .flexboxa p {
-            font: 1em sans-serif;
+            font: 1em 'adobe-caslon-pro';
         }
         .flexboxa h2 {
-            font: 2em sans-serif;
+            font: 2em 'adobe-caslon-pro';
             
         }
         }
@@ -2932,6 +2948,10 @@ form {
     @media (min-width: 768px) {
         .aicontainer {
             width: 50%;
+            position: sticky;
+            top: 10%;
+            align-self: flex-start;
+            translate: 0 0%;
         }
         .aicontainer img {
             max-width: 100%;
@@ -2951,17 +2971,25 @@ form {
         .abcontainer h3 {
             width: 100%;
             text-align: center;
-            font: 1em sans-serif;
+            font: 1em 'adobe-caslon-pro';
         }
         .abcontainer p {
             width: 100%;
             text-align: left;
-            font: 1em sans-serif;
+            font: 1em 'adobe-caslon-pro';
+            white-space: pre-line;
+        }
+        .abcontainerp {
+            width: 100%;
+            text-align: left;
+            font: 1em 'adobe-caslon-pro';
+            white-space: pre-line;
         }
 
-    .flexboxa p {
-        font: 1em sans-serif;
-    }
+
+        .flexboxa p {
+            font: 1em 'adobe-caslon-pro';
+        }
     }
 
     .articleitem {

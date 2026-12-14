@@ -47,13 +47,13 @@ useSeoMeta({
         </div>
         <div class="abcontainer">
           <h3>{{ page.chapter1 }}</h3>
-          <p>{{ page.body1 }}</p>
+          <MDC class="abcontainerp" :value="page.body1" />
         </div>
       </div>
       <div class="accontainer">
         <div class="abcontainer">
           <h3>{{ page.chapter2 }}</h3>
-          <p>{{ page.body2 }}</p>
+          <MDC class="abcontainerp" :value="page.body2" />
         </div>
         <div class="aicontainer">
           <img :src="page.image2.src" :alt="page.image2.alt" style="max-width: 100%;"/>
@@ -67,13 +67,13 @@ useSeoMeta({
         </div>
         <div class="abcontainer">
           <h3>{{ page.chapter3 }}</h3>
-          <p>{{ page.body3 }}</p>
+          <MDC class="abcontainerp" :value="page.body3" />
         </div>
       </div>
       <div class="accontainer">
         <div class="abcontainer">
           <h3>{{ page.chapter4 }}</h3>
-          <p>{{ page.body4 }}</p>
+          <MDC class="abcontainerp" :value="page.body4" />
         </div>
         <div class="aicontainer">
           <img :src="page.image4.src" :alt="page.image4.alt" style="max-width: 100%;"/>

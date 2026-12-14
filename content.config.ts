@@ -121,7 +121,8 @@ export const collections = {
         alt: z.string(),
         reference: z.string()
       }),
-      badge: z.string()
+      badge: z.string(),
+      author: z.string()
     })
   })
   
