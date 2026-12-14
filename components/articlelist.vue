@@ -7,7 +7,7 @@ const formatDate = (dateStr: string) => {
   return `${yyyy}/${mm}/${dd}`
 }
 const { data: posts } = await useAsyncData('items', () => {
-  return queryCollection('articles').all()
+  return queryCollection('articles').order('date', 'DESC').all()
 })
 </script>
 
