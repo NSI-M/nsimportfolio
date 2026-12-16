@@ -45,7 +45,7 @@ const onSignin = async () => {
     await signin(email.value, password.value)
     console.log('Signin successful! User redirected to home page.')
     //router.push('/') // 認証後の遷移先
-     navigateTo('/', {external: true})
+     navigateTo('/articles/submit', {external: true})
   } catch (e: any) {
     alert(e.statusMessage || 'サインインに失敗しました')
     console.error('Signin failed:', e)

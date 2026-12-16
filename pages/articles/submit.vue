@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useAuth as useLocalAuth } from '~/composables/useAuth'
+
 type ArticleImage = {
   file: File | null
   previewUrl: string
@@ -12,11 +14,11 @@ type ArticleSection = {
 }
 
 definePageMeta({
-  requiresAuth: true
+  requiresAuth: false
 })
 
 const config = useRuntimeConfig()
-const { tokenCookie } = useAuth()
+const { tokenCookie } = useLocalAuth()
 const today = new Date().toISOString().slice(0, 10)
 const maxImageBytes = 15 * 1024 * 1024
 const imageTypes: Record<string, string> = {
@@ -93,8 +95,7 @@ const markdown = computed(() => {
   return `---\n${frontmatter}\n---\n`
 })
 
-const isSlugValid = computed(() => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug.value))
-const canSubmit = computed(() => title.value.trim() && date.value && isSlugValid.value)
+const canSubmit = computed(() => Boolean(title.value.trim()))
 
 function handleImageChange(event: Event, index: number) {
   const input = event.target as HTMLInputElement
@@ -146,7 +147,7 @@ function readFileAsBase64(file: File): Promise<string> {
 
 function downloadMarkdown() {
   if (!canSubmit.value) {
-    errorMessage.value = 'タイトル・日付と、半角英数字・ハイフンのスラッグを入力してください。'
+    errorMessage.value = 'タイトルを入力してください。'
     return
   }
 
@@ -154,7 +155,7 @@ function downloadMarkdown() {
   const url = URL.createObjectURL(file)
   const link = document.createElement('a')
   link.href = url
-  link.download = `${slug.value}.md`
+  link.download = `${slug.value || 'article'}.md`
   link.click()
   URL.revokeObjectURL(url)
 }
@@ -162,12 +163,13 @@ function downloadMarkdown() {
 async function submitArticle() {
   errorMessage.value = ''
   notice.value = ''
+  const token = tokenCookie.value
 
   if (!canSubmit.value) {
-    errorMessage.value = 'タイトル・日付と、半角英数字・ハイフンのスラッグを入力してください。'
+    errorMessage.value = 'タイトルを入力してください。'
     return
   }
-  if (!tokenCookie.value) {
+  if (!token) {
     errorMessage.value = '送信にはサインインが必要です。'
     return
   }
@@ -182,13 +184,14 @@ async function submitArticle() {
 
   isSending.value = true
   try {
+    const submittedSlug = slug.value || 'article'
     const submittedImages = (await Promise.all(images.map(async (image, index) => {
       const file = image.file
       if (!file) return null
       const fileName = imageFileName(image, index)
       if (!fileName) return null
       return {
-        filename: `${slug.value}-${fileName}`,
+        filename: `${submittedSlug}-${fileName}`,
         contentType: file.type,
         content: await readFileAsBase64(file)
       }
@@ -196,16 +199,17 @@ async function submitArticle() {
     const result = await $fetch<{ message: string }>('/api/articles/submissions', {
       baseURL: config.public.apiBase,
       method: 'POST',
-      headers: { Authorization: `Bearer ${tokenCookie.value}` },
+      headers: { Authorization: `Bearer ${token}` },
       body: {
         title: title.value,
-        slug: slug.value,
+        slug: submittedSlug,
         markdown: markdown.value,
         images: submittedImages
       }
     })
     notice.value = result.message
   } catch (error: unknown) {
+    console.error('記事送信エラー:', error)
     if (error && typeof error === 'object') {
       if (
         'data' in error &&
@@ -241,11 +245,11 @@ useHead({
 
 <template>
   <headertop />
-  <main class="article-submit">
-    <h1>記事投稿フォーム</h1>
-    <p>記事のMarkdownファイルと画像を、登録済みのGmailアドレスへ送信します。</p>
+  <main class="article-submit flexbox">
+    <h2>記事投稿フォーム</h2>
+    <p>記事掲載の前に管理者が内容を確認します。ページ下部のプレビューから記事イメージを確認してください。</p>
 
-    <form @submit.prevent="submitArticle">
+    <form @submit.prevent>
       <fieldset>
         <legend>記事情報</legend>
         <label>
@@ -254,11 +258,11 @@ useHead({
         </label>
         <label>
           ファイル名（半角英数字とハイフン）
-          <input v-model="slug" type="text" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="my-article" required>
+          <input v-model="slug" type="text" placeholder="my-article">
         </label>
         <label>
           公開日
-          <input v-model="date" type="date" required>
+          <input v-model="date" type="date">
         </label>
         <label>
           カテゴリー1
@@ -318,8 +322,8 @@ useHead({
         <button type="button" :disabled="!canSubmit" @click="downloadMarkdown">
           Markdownをダウンロード
         </button>
-        <button type="submit" :disabled="!canSubmit || isSending">
-          {{ isSending ? '送信中...' : 'メールで送信' }}
+        <button type="submit" :disabled="!canSubmit || isSending" @click="submitArticle">
+          {{ isSending ? '送信中...' : '投稿' }}
         </button>
       </div>
     </form>
@@ -327,7 +331,7 @@ useHead({
     <p v-if="notice" class="notice" role="status">{{ notice }}</p>
     <p v-if="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
 
-    <section class="preview">
+    <section class="flexbox preview">
       <h2>記事プレビュー</h2>
       <p>記事ページでのレイアウトを確認できます。</p>
       <div class="flexbox">
@@ -370,30 +374,50 @@ useHead({
 
 <style scoped>
 .article-submit {
-  max-width: 900px;
+  width: 100%;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 2rem 1rem 4rem;
+  box-sizing: border-box;
+}
+
+.article-submit form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 fieldset {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 1rem;
+  width: 100%;
+  min-width: 0;
   margin: 1.5rem 0;
   padding: 1rem;
   border: 1px solid #bbb;
+  box-sizing: border-box;
 }
 
 label {
   display: grid;
   gap: 0.4rem;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 input,
 textarea {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 0.6rem;
   border: 1px solid #888;
   border-radius: 4px;
+  box-sizing: border-box;
 }
 
 textarea {
@@ -404,6 +428,7 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+  width: 100%;
 }
 
 button {
@@ -430,9 +455,11 @@ button:disabled {
 
 .selected-image {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .preview > h2,
